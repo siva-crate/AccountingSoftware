@@ -29,7 +29,6 @@ namespace AccountingSoftware
             // Register Unity DI container
             UnityConfig.RegisterComponents();
 
-
         }
 
         private void RunMigrations()
