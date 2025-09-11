@@ -397,12 +397,10 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
     <Compile Include="Controllers\ChartOfAccountsController.cs" />
-    <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\JournalEntryController.cs" />
     <Compile Include="Controllers\JournalEntryLineController.cs" />
     <Compile Include="Controllers\LedgerController.cs" />
     <Compile Include="Controllers\TrialBalanceController.cs" />
-    <Compile Include="Controllers\ValuesController.cs" />
     <Compile Include="Database.cs" />
     <Compile Include="Filters\GlobalExceptionFilter.cs" />
     <Compile Include="Global.asax.cs">
@@ -448,7 +446,6 @@
     <Compile Include="Services\Interfaces\ILedgerService.cs" />
     <Compile Include="Utils\ApiResponseHelper.cs" />
     <Compile Include="Utils\Mapper.cs" />
-    <Compile Include="Utils\StatusCodes.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Areas\HelpPage\HelpPage.css" />
@@ -511,18 +508,11 @@
     </Content>
     <Content Include="Areas\HelpPage\Views\_ViewStart.cshtml" />
     <Content Include="Content\Site.css" />
-    <Content Include="Views\Web.config" />
-    <Content Include="Views\_ViewStart.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="Views\Shared\Error.cshtml" />
-    <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Tools\DeployDb-Dev.bat" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Database\" />
-    <Folder Include="Logging\" />
-    <Folder Include="Views\ChartOfAccounts\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Scripts\bootstrap.min.js.map" />

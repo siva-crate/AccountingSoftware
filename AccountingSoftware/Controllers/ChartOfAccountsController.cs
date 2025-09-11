@@ -15,7 +15,7 @@ namespace AccountingSoftware.Controllers
         }
 
         [HttpGet, Route("{id:int}")]
-        public IHttpActionResult GetById(int id)
+        public IHttpActionResult GetById( int id)
         {
             var result = _service.GetAccountById(id);
             if (result == null) return NotFound();
@@ -31,24 +31,38 @@ namespace AccountingSoftware.Controllers
             return Ok(result);
         }
 
+        [HttpGet, Route("search")]
+        public IHttpActionResult GetByDateRange([FromUri] int? id=null, [FromUri] int? accountCode=null)
+        {
+            if (id  != null)
+            {
+                return Ok("Id");
+            }else if (accountCode.HasValue)
+            {
+                return Ok("AccountCode");
+            }
+                return Ok("Called");
+        }
+
         [HttpGet]
         [Route("")]
-        public IHttpActionResult GetAll( )
+        public IHttpActionResult GetAll() // [FromUri] int id, [FromUri] int accountCode
         {
             //if (id != null)
             //{
-            //    var result = _service.GetAccountById(id.Value);
+            //    var result = _service.GetAccountById(id);
             //    if (result == null) return NotFound();
             //    return Ok(result);
-            //}else if(accountCode != null)
+            //}
+            //else if (accountCode != null)
             //{
-            //    var result = _service.GetAccountDetails(accountCode.Value);
+            //    var result = _service.GetAccountDetails(accountCode);
             //    if (result == null) return NotFound();
             //    return Ok(result);
             //}
 
-           
-             return Ok(_service.GetAllAccounts());
+
+            return Ok(_service.GetAllAccounts());
            
         }
 

@@ -22,9 +22,9 @@ namespace AccountingSoftware
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 
-            Database.Configue();
+            Database.Configue(); // configured db when app strats running
 
-            RunMigrations();
+            RunMigrations(); // runs all the migrations
 
             // Register Unity DI container
             UnityConfig.RegisterComponents();
@@ -37,26 +37,26 @@ namespace AccountingSoftware
             var serviceProvider = new ServiceCollection()
                 .AddFluentMigratorCore()
                 .ConfigureRunner(rb => rb
-                    .AddMySql5() // or AddMySql4 if using older MySQL
+                    .AddMySql5() // or AddMySql4 if using older MySQL 
                     .WithGlobalConnectionString("server=localhost;Database=testaccount;User Id =root; Password=root;")
-                    .ScanIn(typeof(WebApiApplication).Assembly).For.Migrations())
-                .AddLogging(lb => lb.AddFluentMigratorConsole())
+                    .ScanIn(typeof(WebApiApplication).Assembly).For.Migrations()) // WebApiApplication is the class name of this file.
+                .AddLogging(lb => lb.AddFluentMigratorConsole()) 
                 .BuildServiceProvider(false);
 
             using (var scope = serviceProvider.CreateScope())
             {
                 var runner = scope.ServiceProvider.GetRequiredService<IMigrationRunner>();
-                runner.MigrateUp(); // Runs all migrations
+                runner.MigrateUp(); // Runs all migrations ( ups the Migration )
             }
         }
 
-        protected void Application_BeginRequest()
+        protected void Application_BeginRequest() // when application starts opens a db session
         {
             Database.OpenSession();
         }
 
 
-        protected void Application_EndRequest()
+        protected void Application_EndRequest() // when application ends closes a db session
         {
             Database.CloseSession();
         }
