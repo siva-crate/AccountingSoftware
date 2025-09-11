@@ -32,34 +32,28 @@ namespace AccountingSoftware.Controllers
         }
 
         [HttpGet, Route("search")]
-        public IHttpActionResult GetByDateRange([FromUri] int? id=null, [FromUri] int? accountCode=null)
+        public IHttpActionResult GetSearchFilterData([FromUri] int? id = null, [FromUri] int? accountCode = null)
         {
-            if (id  != null)
+            if (id != null)
             {
-                return Ok("Id");
-            }else if (accountCode.HasValue)
-            {
-                return Ok("AccountCode");
+                var result = _service.GetAccountById(id.Value);
+                if (result == null) return NotFound();
+                return Ok(result);
             }
-                return Ok("Called");
+            else if (accountCode != null)
+            {
+                var result = _service.GetAccountDetails(accountCode.Value);
+                if (result == null) return NotFound();
+                return Ok(result);
+            }
+            return BadRequest();
         }
 
         [HttpGet]
         [Route("")]
         public IHttpActionResult GetAll() // [FromUri] int id, [FromUri] int accountCode
         {
-            //if (id != null)
-            //{
-            //    var result = _service.GetAccountById(id);
-            //    if (result == null) return NotFound();
-            //    return Ok(result);
-            //}
-            //else if (accountCode != null)
-            //{
-            //    var result = _service.GetAccountDetails(accountCode);
-            //    if (result == null) return NotFound();
-            //    return Ok(result);
-            //}
+            
 
 
             return Ok(_service.GetAllAccounts());
