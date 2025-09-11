@@ -22,11 +22,7 @@ namespace AccountingSoftware.Controllers
             return Ok(isBalanced);
         }
 
-        [HttpGet, Route("")]
-        public IHttpActionResult GetTrailBalanceByDate([FromUri] DateTime startDate,[FromUri] DateTime endDate)
-        {
-            return Ok("Calling Trail Balance");
-        }
+       
 
     }
 }

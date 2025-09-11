@@ -1,6 +1,8 @@
 using AccountingSoftware.Models.DTO;
 using AccountingSoftware.Services.Interfaces;
+using System.Collections.Generic;
 using System.Web.Http;
+using System.Web.Http.Description;
 
 namespace AccountingSoftware.Controllers
 {
@@ -15,7 +17,8 @@ namespace AccountingSoftware.Controllers
         }
 
         [HttpGet, Route("{id:int}")]
-        public IHttpActionResult GetById(int id)
+        [ResponseType(typeof(ChartOfAccountsDTO))]
+        public IHttpActionResult GetById( int id)
         {
             var result = _service.GetAccountById(id);
             if (result == null) return NotFound();
@@ -24,6 +27,7 @@ namespace AccountingSoftware.Controllers
 
 
         [HttpGet, Route("by-code/{accountCode:int}")]
+        [ResponseType(typeof(ChartOfAccountsDTO))]
         public IHttpActionResult GetByAccountCode( int accountCode)
         {
             var result = _service.GetAccountDetails(accountCode);
@@ -31,28 +35,37 @@ namespace AccountingSoftware.Controllers
             return Ok(result);
         }
 
+        //[HttpGet, Route("search")]
+        //public IHttpActionResult GetSearchFilterData([FromUri] int? id = null, [FromUri] int? accountCode = null)
+        //{
+        //    if (id != null)
+        //    {
+        //        var result = _service.GetAccountById(id.Value);
+        //        if (result == null) return NotFound();
+        //        return Ok(result);
+        //    }
+        //    else if (accountCode != null)
+        //    {
+        //        var result = _service.GetAccountDetails(accountCode.Value);
+        //        if (result == null) return NotFound();
+        //        return Ok(result);
+        //    }
+        //    return BadRequest();
+        //}
+
+        
         [HttpGet]
         [Route("")]
-        public IHttpActionResult GetAll( )
+        [ResponseType(typeof(IEnumerable<ChartOfAccountsDTO>))]
+        public IHttpActionResult GetAll() // [FromUri] int id, [FromUri] int accountCode
         {
-            //if (id != null)
-            //{
-            //    var result = _service.GetAccountById(id.Value);
-            //    if (result == null) return NotFound();
-            //    return Ok(result);
-            //}else if(accountCode != null)
-            //{
-            //    var result = _service.GetAccountDetails(accountCode.Value);
-            //    if (result == null) return NotFound();
-            //    return Ok(result);
-            //}
-
-           
-             return Ok(_service.GetAllAccounts());
+            
+            return Ok(_service.GetAllAccounts());
            
         }
 
         [HttpPost, Route("")]
+        [ResponseType(typeof(ChartOfAccountsDTO))]
         public IHttpActionResult Create([FromBody] ChartOfAccountsDTO dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -63,5 +76,7 @@ namespace AccountingSoftware.Controllers
             }
             return BadRequest("Check the details , AccoutCode | AccountName already existed !!  try again.");
         }
+    
+        
     }
 }

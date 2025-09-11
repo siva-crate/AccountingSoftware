@@ -25,6 +25,8 @@ namespace AccountingSoftware
             json.SerializerSettings.DateFormatString = "dd/MM/yyyy";
             json.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
 
+
+
         }
     }
 }
