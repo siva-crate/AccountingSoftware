@@ -23,6 +23,8 @@ namespace AccountingSoftware.Controllers
             return Ok(result);
         }
 
+  
+
         [HttpGet, Route("")]
         public IHttpActionResult GetAll()
         {

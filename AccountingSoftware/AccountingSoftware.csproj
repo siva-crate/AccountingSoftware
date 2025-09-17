@@ -414,6 +414,7 @@
     <Compile Include="Migrations\_001_CreateLedgerTable.cs" />
     <Compile Include="Models\DTO\AddJournalEntryDTO.cs" />
     <Compile Include="Models\DTO\AddJournalEntryLineDTO.cs" />
+    <Compile Include="Models\DTO\JournalEntryRowDto.cs" />
     <Compile Include="Models\Entities\ChartOfAccounts.cs" />
     <Compile Include="Models\DTO\ChartOfAccountsDTO.cs" />
     <Compile Include="Models\DTO\JournalEntryDTO.cs" />

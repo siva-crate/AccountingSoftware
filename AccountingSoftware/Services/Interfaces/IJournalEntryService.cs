@@ -12,5 +12,7 @@ namespace AccountingSoftware.Services.Interfaces
         List<JournalEntryDTO> GetAllJournalEntries();
         List<JournalEntryDTO> GetJournalEntryByEntryDate(System.DateTime entryDate);
         List<JournalEntryDTO> GetJournalEntryByDateRange(System.DateTime startDate, System.DateTime endDate);
+
+        List<JournalEntryRowDto> GetByJournalEntryRows();
     }
 }

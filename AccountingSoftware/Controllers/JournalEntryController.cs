@@ -63,5 +63,11 @@ namespace AccountingSoftware.Controllers
         {
             return Ok(_service.GetJournalEntryByDateRange(startDate, endDate));
         }
+
+        [HttpGet,Route("by-row")]
+        public IHttpActionResult GetByJournalEntryRow()
+        {
+            return Ok(_service.GetByJournalEntryRows());
+        }
     }
 }
