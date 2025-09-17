@@ -31,38 +31,23 @@ namespace AccountingSoftware.Services.Implementations
 
         public List<JournalEntryRowDto> GetByJournalEntryRows()
         {
-            var AccountNames = new Dictionary<int, string>();
-            var JournalEntryNums = new Dictionary<int, string>();
-            var JournalEntryDates = new Dictionary<int, DateTime>();
-            var data= _chartOfAccountsService.GetAllAccounts();
-
-            var journalEntryRows = new List<JournalEntryRowDto>(); 
-            foreach (var account in data)
-            {
-                AccountNames.Add(account.AccountID, account.AccountName);
-            }
-            var jeData =_repository.GetAllJournalEntries();
-            foreach (var journalEntry in jeData)
-            {
-                JournalEntryNums.Add(journalEntry.JournalID, journalEntry.JournalNo);
-                JournalEntryDates.Add(journalEntry.JournalID, journalEntry.EntryDate);
-            }
+            var accounts = _chartOfAccountsService.GetAllAccounts();
+            var journalEntries = _repository.GetAllJournalEntries();
             var lines = _service.GetAllJournalEntryLines();
 
-            foreach (var line in lines)
-            {
-                journalEntryRows.Add(new JournalEntryRowDto
-                {
-                    JournalEntryNumber=JournalEntryNums[line.JournalID],
-                    Date = JournalEntryDates[line.JournalID],
-                    Particulars =AccountNames[line.AccountID],
-                    Debit=line.Debit,
-                    Credit=line.Credit
-                });
-            }
+            var result = (from line in lines
+                          join account in accounts on line.AccountID equals account.AccountID
+                          join je in journalEntries on line.JournalID equals je.JournalID
+                          select new JournalEntryRowDto
+                          {
+                              JournalEntryNumber = je.JournalNo,
+                              Date = je.EntryDate,
+                              Particulars = account.AccountName,
+                              Debit = line.Debit,
+                              Credit = line.Credit
+                          }).ToList();
 
-
-            return journalEntryRows;
+            return result;
         }
 
         public JournalEntryDTO CreateJournalEntry(AddJournalEntryDTO dto)
